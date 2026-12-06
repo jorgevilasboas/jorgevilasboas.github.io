@@ -1,0 +1,12 @@
+# Um perfil por linha: URL do perfil no Tracker (ou plataforma:nick) e, depois de |, o apelido.
+# Linhas começando com # são ignoradas.
+https://rocketleague.tracker.network/rocket-league/profile/epic/jorgevilasboas/overview | Jorge
+https://rocketleague.tracker.network/rocket-league/profile/epic/Akashi%20%E4%B9%88/overview | Akashi
+https://rocketleague.tracker.network/rocket-league/profile/epic/Blessed%20Gui%20%E3%83%84/overview | Blessed Gui
+https://rocketleague.tracker.network/rocket-league/profile/epic/Wsmello./overview | WSMello.
+https://rocketleague.tracker.network/rocket-league/profile/epic/T0xic%20BuRn/overview | T0xic BuRn
+https://rocketleague.tracker.network/rocket-league/profile/epic/Silvano%E3%87%B1/overview | Silvanoㇱ
+https://rocketleague.tracker.network/rocket-league/profile/epic/kiragrtt/overview | kiragrtt
+https://rocketleague.tracker.network/rocket-league/profile/epic/ghost_Near%20%E3%83%84/overview | ghost_Near
+https://rocketleague.tracker.network/rocket-league/profile/epic/ray591/overview | RAY591
+https://rocketleague.tracker.network/rocket-league/profile/epic/Birgui/overview | Birgui
