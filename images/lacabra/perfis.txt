@@ -1,0 +1,15 @@
+https://rocketleague.tracker.network/rocket-league/profile/epic/jorgevilasboas/overview | Jorge
+https://rocketleague.tracker.network/rocket-league/profile/epic/Akashi%20么/overview | Akashi
+https://rocketleague.tracker.network/rocket-league/profile/epic/Blessed%20Gui%20%E3%83%84/overview | Blessed Gui
+https://rocketleague.tracker.network/rocket-league/profile/epic/Wsmello./overview | WSMello.
+https://rocketleague.tracker.network/rocket-league/profile/epic/T0xic%20BuRn/overview | T0xic BuRn
+https://rocketleague.tracker.network/rocket-league/profile/epic/Silvano%E3%87%B1/overview | Silvanoㇱ
+https://rocketleague.tracker.network/rocket-league/profile/epic/kiragrtt/overview | Kira
+https://rocketleague.tracker.network/rocket-league/profile/epic/ghost_Near%20ツ/overview | Felipe Asnear
+https://rocketleague.tracker.network/rocket-league/profile/epic/ray591/overview | Ray
+
+
+
+# Lista de perfis, um por linha.
+# Aceita a URL do perfil no Tracker ou plataforma:nick (epic, steam, psn, xbl).
+# Apelido opcional depois de |. Linhas com # são ignoradas.

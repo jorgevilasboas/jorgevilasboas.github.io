@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking Rocket League dos amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gelo:#EDF2F7; --papel:#FFFFFF; --tinta:#0D2240; --suave:#5B6B80; --linha:#D3DDE8;
+  --azul:#1F6FEB; --laranja:#E8590C; --sobe:#177A4F; --desce:#B8322A;
+  --titulo:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --texto:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:400 16px/1.5 var(--texto)}
+main{max-width:900px;margin:0 auto;padding:32px 16px 48px}
+h1{font:700 clamp(2.2rem,6vw,3.4rem)/1 var(--titulo);margin:0 0 6px;letter-spacing:.01em}
+.sub{margin:0 0 20px;color:var(--suave)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button{font-family:var(--texto)}
+.btn{font:600 .95rem var(--texto);padding:9px 16px;border-radius:6px;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer}
+.btn.principal{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.btn:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.grupo{margin-bottom:12px}
+.rot{display:block;font-size:.88rem;font-weight:600;color:var(--suave);margin-bottom:5px}
+.abas{display:flex;flex-wrap:wrap;gap:6px}
+.abas button{font:600 1.05rem var(--titulo);padding:5px 14px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px;cursor:pointer}
+.abas button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+#status{min-height:1.5em;margin:0 0 12px;font-size:.95rem;color:var(--suave)}
+#status.erro{color:var(--desce)}
+ol#lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.linha{display:grid;grid-template-columns:52px 44px 1fr auto auto auto;align-items:center;gap:14px;
+  background:var(--papel);border:1px solid var(--linha);border-left:6px solid var(--linha);border-radius:8px;padding:12px 16px}
+.linha.lider{border-left-color:var(--laranja);padding-block:18px}
+.linha.top{border-left-color:var(--azul)}
+.linha.fora{opacity:.7}
+.pos{font:700 2rem/1 var(--titulo);text-align:center;color:var(--suave)}
+.lider .pos{font-size:2.6rem;color:var(--laranja)}
+.avatar{position:relative;width:44px;height:44px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font:700 1.2rem var(--titulo);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quem{min-width:0}
+.nome{display:block;max-width:100%;font:600 1rem var(--texto);background:none;border:0;padding:0;color:var(--tinta);text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank{display:block;font-size:.88rem;color:var(--suave)}
+.spark{width:84px;height:26px;color:var(--azul)}
+.delta{min-width:56px;text-align:right;font-weight:600;font-size:.95rem;color:var(--suave)}
+.delta.up{color:var(--sobe)} .delta.down{color:var(--desce)}
+.mmr{font:700 2.1rem/1 var(--titulo);min-width:80px;text-align:right}
+.lider .mmr{font-size:2.8rem}
+.mmr.vazio{font:500 .95rem var(--texto);color:var(--suave)}
+.vazio-lista{background:var(--papel);border:1px dashed var(--linha);border-radius:8px;padding:28px;color:var(--suave)}
+.vazio-lista strong{color:var(--tinta)}
+details{margin-top:24px;background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:4px 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+.painel{display:grid;gap:14px;padding:4px 0 16px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{font-weight:600;font-size:.92rem}
+input[type=number]{font:400 .95rem var(--texto);padding:8px;border:1px solid var(--linha);border-radius:6px;width:80px;color:var(--tinta)}
+.ajuda{margin:0;font-size:.88rem;color:var(--suave)}
+span.nome{cursor:default}
+textarea{width:100%;font:400 .85rem/1.45 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--linha);border-radius:6px;color:var(--tinta);min-height:120px}
+textarea[readonly]{background:var(--gelo)}
+.erro-txt{color:var(--desce)}
+footer{margin-top:24px;font-size:.85rem;color:var(--suave)}
+body.arrastando main{outline:3px dashed var(--azul);outline-offset:-8px}
+@media (max-width:620px){
+  .linha{grid-template-columns:40px 40px 1fr auto;gap:10px;padding:10px 12px}
+  .spark,.delta{display:none}
+}
+@media (prefers-reduced-motion:no-preference){ .btn{transition:transform .08s} .btn:active{transform:translateY(1px)} }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ranking dos amigos</h1>
+  <p class="sub" id="sub">Rocket League, MMR por playlist.</p>
+
+  <div class="barra">
+    <button type="button" class="btn principal" id="pasta">Selecionar pasta profile</button>
+    <button type="button" class="btn" id="recarregar" hidden>Recarregar pasta</button>
+    <button type="button" class="btn" id="arquivos">Escolher arquivos .json</button>
+    <input type="file" id="inPasta" webkitdirectory multiple hidden>
+    <input type="file" id="inArquivos" accept=".json,.txt,application/json,text/plain" multiple hidden>
+  </div>
+
+  <div id="abas"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <ol id="lista" aria-label="Ranking"></ol>
+
+  <details id="perfis">
+    <summary>Lista de perfis e endpoints</summary>
+    <div class="painel">
+      <label for="perfisTxt">perfis.txt (um por linha: URL do perfil no Tracker ou plataforma:nick, apelido opcional depois de |)</label>
+      <textarea id="perfisTxt" spellcheck="false" placeholder="https://rocketleague.tracker.network/rocket-league/profile/epic/seunick/overview | Apelido"></textarea>
+      <p class="ajuda" id="perfisInfo"></p>
+      <label for="endpointsTxt">endpoints.txt (gerado automaticamente a partir da lista)</label>
+      <textarea id="endpointsTxt" readonly spellcheck="false"></textarea>
+      <div class="fila">
+        <button type="button" class="btn" id="abrirPerfis">Carregar perfis.txt</button>
+        <button type="button" class="btn" id="baixarPerfis">Baixar perfis.txt</button>
+        <button type="button" class="btn" id="baixarEndpoints">Baixar endpoints.txt</button>
+        <button type="button" class="btn" id="salvarPasta" hidden>Salvar os dois na pasta</button>
+        <input type="file" id="inPerfis" accept=".txt,text/plain" hidden>
+      </div>
+      <p class="ajuda">Com a lista preenchida, o ranking mostra só esses perfis, e quem ainda não tem arquivo na pasta profile aparece como "fora". Se a lista estiver vazia, o ranking mostra todos os arquivos lidos. Ao selecionar a pasta, a página procura um perfis.txt nela (ou dentro de profile) e carrega sozinha.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Opções e histórico</summary>
+    <div class="painel">
+      <div class="fila">
+        <label for="min">Mínimo de partidas na temporada para entrar no ranking</label>
+        <input type="number" id="min" min="0" max="999" value="1">
+      </div>
+      <p class="ajuda">Em algumas playlists o Tracker mostra um MMR mesmo com 0 partidas na temporada (valor herdado). Com o mínimo em 1, quem não jogou aparece no fim da lista, sem posição. A aba Geral é a média do MMR de 1v1, 2v2 e 3v3 de cada jogador. O mínimo não vale para as estatísticas lifetime.</p>
+      <div class="fila">
+        <button type="button" class="btn" id="exportar">Exportar histórico (.json)</button>
+        <button type="button" class="btn" id="abrirImp">Importar histórico</button>
+        <button type="button" class="btn" id="limpar">Limpar histórico</button>
+        <input type="file" id="inImp" accept=".json,application/json" hidden>
+      </div>
+      <p class="ajuda">Os arquivos da pasta profile trazem só o momento atual. O histórico (evolução e variação de 7 dias) é montado por esta página a cada leitura e fica salvo neste navegador. Exporte de vez em quando para ter uma cópia.</p>
+    </div>
+  </details>
+
+  <footer>
+    Dados fornecidos pela Tracker Network (Powered by Tracker Network).
+    Clique no nome de um jogador para definir um apelido.
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const LS = {
+    get(k, d = "") { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const texto = (f) => f.text ? f.text() : new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => erro(r.error); r.readAsText(f); });
+
+  const MAPA = { "Ranked Duel 1v1": "1v1", "Ranked Doubles 2v2": "2v2", "Ranked Standard 3v3": "3v3", "Ranked 4v4 Quads": "4v4",
+    "Hoops": "hoops", "Rumble": "rumble", "Dropshot": "dropshot", "Snowday": "snowday", "Heatseeker": "heatseeker", "Tournament Matches": "torneio" };
+  const MODOS = [["1v1", "1v1"], ["2v2", "2v2"], ["3v3", "3v3"], ["4v4", "4v4"], ["geral", "Geral"], ["hoops", "Hoops"], ["rumble", "Rumble"],
+    ["dropshot", "Dropshot"], ["snowday", "Snowday"], ["heatseeker", "Heatseeker"], ["torneio", "Torneio"]];
+
+  const LIFE = [["wins", "Vitórias"], ["goals", "Gols"], ["saves", "Defesas"], ["shots", "Chutes"], ["mvps", "MVPs"], ["assists", "Assistências"], ["ratio", "Precisão"], ["score", "TRN Score"]];
+  const isLife = (m) => m.indexOf("l:") === 0;
+  let modo = LS.get("rl2_modo", "2v2");
+  if (!MODOS.some((x) => x[0] === modo) && !LIFE.some((x) => "l:" + x[0] === modo)) modo = "2v2";
+  let minJogos = parseInt(LS.get("rl2_min", "1"), 10); if (!Number.isFinite(minJogos) || minJogos < 0) minJogos = 1;
+  let state = { jogadores: {}, ultimaCarga: [], coleta: null, temporada: null };
+  let dirHandle = null;
+
+  // ---------- lista de perfis (perfis.txt) e endpoints ----------
+  const PLAT = { epic: "epic", steam: "steam", psn: "psn", ps: "psn", playstation: "psn", xbl: "xbl", xbox: "xbl", switch: "switch" };
+  const dec = (v) => { try { return decodeURIComponent(v); } catch { return v; } };
+  function parsePerfis(txt) {
+    const itens = [], invalidos = [], vistos = new Set();
+    for (const bruto of String(txt).split(/\r?\n/)) {
+      const linha = bruto.trim();
+      if (!linha || linha.startsWith("#")) continue;
+      const partes = linha.split("|"), ref = partes[0].trim(), apelido = (partes[1] || "").trim();
+      let plat, id;
+      const m = /\/rocket-league\/profile\/([^\/?#\s]+)\/([^\/?#]+)/i.exec(ref);
+      if (m) { plat = m[1]; id = dec(m[2]).trim(); }
+      else { const i = ref.indexOf(":"); if (i > 0) { plat = ref.slice(0, i); id = ref.slice(i + 1).trim(); } }
+      plat = PLAT[(plat || "").toLowerCase()];
+      if (!plat || !id) { invalidos.push(linha); continue; }
+      const k = plat + ":" + id.toLowerCase();
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      itens.push({ plat, id, apelido });
+    }
+    return { itens, invalidos };
+  }
+  const endpointDe = (e) => "https://api.tracker.gg/api/v2/rocket-league/standard/profile/" + e.plat + "/" + encodeURIComponent(e.id);
+  const endpointsTxt = () => parsePerfis($("perfisTxt").value).itens.map(endpointDe).join("\n") + "\n";
+  function atualizarPainelPerfis() {
+    const r = parsePerfis($("perfisTxt").value);
+    $("endpointsTxt").value = r.itens.length ? endpointsTxt() : "";
+    const info = $("perfisInfo");
+    info.textContent = r.itens.length + " perfil(is) válido(s)." + (r.invalidos.length ? " Linhas ignoradas: " + r.invalidos.join(" ; ") : "");
+    info.className = r.invalidos.length ? "ajuda erro-txt" : "ajuda";
+  }
+  function aplicarPerfis(txt) {
+    $("perfisTxt").value = txt.replace(/^\uFEFF/, "");
+    LS.set("rl2_perfis", $("perfisTxt").value);
+    atualizarPainelPerfis(); render();
+  }
+  function baixar(nome, conteudo) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([conteudo], { type: "text/plain;charset=utf-8" }));
+    a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+  }
+  async function salvarNaPasta() {
+    if (!dirHandle) return;
+    try {
+      if ((await dirHandle.requestPermission({ mode: "readwrite" })) !== "granted") return status("Permissão de escrita negada.", true);
+      for (const [nome, conteudo] of [["perfis.txt", $("perfisTxt").value], ["endpoints.txt", endpointsTxt()]]) {
+        const fh = await dirHandle.getFileHandle(nome, { create: true });
+        const w = await fh.createWritable(); await w.write(conteudo); await w.close();
+      }
+      status("perfis.txt e endpoints.txt salvos na pasta " + dirHandle.name + ".");
+    } catch (e) { status("Não consegui salvar na pasta (" + e.message + "). Use os botões de baixar.", true); }
+  }
+
+  // ---------- armazenamento do acesso à pasta (IndexedDB) ----------
+  const idb = {
+    abrir() { return new Promise((ok, er) => { const r = indexedDB.open("rl-ranking", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => er(r.error); }); },
+    async get(k) { const db = await this.abrir(); return new Promise((ok, er) => { const q = db.transaction("k").objectStore("k").get(k); q.onsuccess = () => ok(q.result); q.onerror = () => er(q.error); }); },
+    async set(k, v) { const db = await this.abrir(); return new Promise((ok, er) => { const q = db.transaction("k", "readwrite").objectStore("k").put(v, k); q.onsuccess = () => ok(); q.onerror = () => er(q.error); }); },
+  };
+
+  // ---------- leitura dos arquivos de perfil ----------
+  function chaveDe(d) {
+    const info = d.platformInfo, handle = info.platformUserHandle || info.platformUserIdentifier;
+    if (!handle) throw new Error("sem nome de usuário");
+    return (info.platformSlug || "epic") + ":" + handle.toLowerCase();
+  }
+  function registrar(d, quando) {
+    const info = d.platformInfo, handle = info.platformUserHandle || info.platformUserIdentifier, plat = info.platformSlug || "epic";
+    const p = {};
+    for (const seg of d.segments) {
+      if (seg.type !== "playlist") continue;
+      const k = MAPA[seg.metadata && seg.metadata.name], st = seg.stats || {};
+      const mmr = st.rating && st.rating.value;
+      if (!k || typeof mmr !== "number") continue;
+      p[k] = {
+        mmr,
+        rank: (st.tier && st.tier.metadata && st.tier.metadata.name) || null,
+        div: (st.division && st.division.metadata && st.division.metadata.name) || null,
+        jogos: st.matchesPlayed && typeof st.matchesPlayed.value === "number" ? st.matchesPlayed.value : null,
+        pico: st.peakRating && typeof st.peakRating.value === "number" ? st.peakRating.value : null,
+      };
+    }
+    if (!Object.keys(p).length) throw new Error("sem MMR ranqueado");
+    const ov = d.segments.find((x) => x.type === "overview" && x.stats && x.stats.wins);
+    const num = (k) => (ov && ov.stats[k] && typeof ov.stats[k].value === "number" ? ov.stats[k].value : null);
+    const l = ov ? { wins: num("wins"), goals: num("goals"), saves: num("saves"), shots: num("shots"), mvps: num("mVPs"), assists: num("assists"), ratio: num("goalShotRatio"), score: num("score") } : null;
+    const season = (d.metadata && d.metadata.currentSeason) ?? null;
+    const key = plat + ":" + handle.toLowerCase();
+    const reg = state.jogadores[key] || (state.jogadores[key] = { historico: [] });
+    reg.handle = handle; reg.plat = plat;
+    reg.ids = [...new Set([...(reg.ids || []), handle.toLowerCase(), String(info.platformUserIdentifier || "").toLowerCase(), String(info.platformUserId || "").toLowerCase()].filter(Boolean))];
+    if (info.avatarUrl) reg.avatar = info.avatarUrl;
+    const ult = reg.historico[reg.historico.length - 1];
+    if (ult && !ult.l && l && new Date(quando).getTime() === new Date(ult.t).getTime()) ult.l = l;
+    const repetido = ult && (new Date(quando) <= new Date(ult.t) || (ult.season === season && JSON.stringify([ult.p, ult.l || null]) === JSON.stringify([p, l])));
+    if (!repetido) reg.historico.push({ t: quando, season, p, l });
+    return { key, season };
+  }
+
+  async function processar(arquivos) {
+    const todos = [...arquivos];
+    const txtPerfis = todos.find((f) => /^perfis.*\.txt$/i.test(f.name));
+    const files = todos.filter((f) => /\.json$/i.test(f.name));
+    if (txtPerfis) aplicarPerfis(await texto(txtPerfis));
+    if (!files.length) {
+      return txtPerfis ? status(parsePerfis($("perfisTxt").value).itens.length + " perfil(is) na lista. Nenhum arquivo .json encontrado ainda.")
+                       : status("Nenhum arquivo .json ou perfis.txt encontrado.", true);
+    }
+    const melhores = {}, ignorados = [];
+    for (const f of files) {
+      try {
+        const obj = JSON.parse(await texto(f));
+        const d = obj && (obj.data || obj);
+        if (!d || !d.platformInfo || !Array.isArray(d.segments)) throw new Error("formato não reconhecido");
+        const k = chaveDe(d);
+        const t = (d.metadata && d.metadata.lastUpdated && d.metadata.lastUpdated.value) || new Date(f.lastModified || Date.now()).toISOString();
+        if (!melhores[k] || new Date(t) > new Date(melhores[k].t)) melhores[k] = { d, t, nome: f.name };
+      } catch (e) { ignorados.push(f.name + " (" + e.message + ")"); }
+    }
+    const chaves = []; let temporada = null, coleta = null;
+    for (const k of Object.keys(melhores)) {
+      const m = melhores[k];
+      try {
+        const r = registrar(m.d, m.t);
+        chaves.push(r.key);
+        if (r.season !== null && (temporada === null || r.season > temporada)) temporada = r.season;
+        if (!coleta || new Date(m.t) > new Date(coleta)) coleta = m.t;
+      } catch (e) { ignorados.push(m.nome + " (" + e.message + ")"); }
+    }
+    if (chaves.length) { state.ultimaCarga = chaves; state.temporada = temporada; state.coleta = coleta; }
+    salvar(); render();
+    status(`${chaves.length} perfil(is) lido(s) de ${files.length} arquivo(s).` + (ignorados.length ? " Ignorados: " + ignorados.join("; ") : ""), !chaves.length);
+  }
+
+  async function arquivosDoDiretorio(dir) {
+    let alvo = dir;
+    try { alvo = await dir.getDirectoryHandle("profile"); } catch {}
+    const out = [];
+    for await (const [nome, h] of alvo.entries()) if (h.kind === "file" && /\.json$/i.test(nome)) out.push(await h.getFile());
+    for (const d of alvo === dir ? [dir] : [dir, alvo]) {
+      try {
+        for await (const [nome, h] of d.entries()) if (h.kind === "file" && /^perfis.*\.txt$/i.test(nome)) { out.push(await h.getFile()); throw 0; }
+      } catch (e) { if (e === 0) break; }
+    }
+    return out;
+  }
+
+  // ---------- persistência ----------
+  function salvar() { LS.set("rl2_dados", JSON.stringify(state)); }
+  function status(msg, erro = false) { const s = $("status"); s.textContent = msg; s.className = erro ? "erro" : ""; }
+
+  // ---------- cálculo do ranking ----------
+  function fmtLife(k, v, pct = true) {
+    if (k === "ratio") return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (pct ? "%" : "");
+    if (k === "score") return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return Math.round(v).toLocaleString("pt-BR");
+  }
+  function val(s, m) {
+    if (isLife(m)) {
+      const k = m.slice(2), x = s.l && s.l[k];
+      return typeof x === "number" ? { mmr: x, life: true, k } : null;
+    }
+    if (m === "geral") {
+      const xs = ["1v1", "2v2", "3v3"].map((k) => s.p[k]).filter((x) => x && (x.jogos == null || x.jogos >= minJogos));
+      if (!xs.length) return null;
+      return { mmr: Math.round(xs.reduce((a, x) => a + x.mmr, 0) / xs.length), rank: null, div: null, jogos: xs.reduce((a, x) => a + (x.jogos || 0), 0), pico: null, n: xs.length };
+    }
+    const x = s.p[m];
+    if (!x || (x.jogos != null && x.jogos < minJogos)) return null;
+    return x;
+  }
+  function delta(hist) {
+    const ult = hist[hist.length - 1];
+    const pts = hist.filter((s) => (isLife(modo) || s.season === ult.season) && val(s, modo));
+    if (pts.length < 2) return null;
+    const fim = pts[pts.length - 1], limite = Date.now() - 7 * 864e5;
+    let ref = null;
+    for (const s of pts) if (new Date(s.t).getTime() <= limite) ref = s;
+    if (!ref) ref = pts[0];
+    if (ref === fim) return null;
+    const dd = val(fim, modo).mmr - val(ref, modo).mmr;
+    return isLife(modo) && (modo === "l:ratio" || modo === "l:score") ? Math.round(dd * 10) / 10 : Math.round(dd);
+  }
+  function spark(hist) {
+    const ult = hist[hist.length - 1];
+    const v = hist.filter((s) => isLife(modo) || s.season === ult.season).map((s) => val(s, modo)).filter(Boolean).map((x) => x.mmr).slice(-20);
+    if (v.length < 2) return '<span class="spark"></span>';
+    const min = Math.min(...v), max = Math.max(...v), w = 84, h = 26, r = max - min || 1;
+    const pts = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (y - min) / r * (h - 4)).toFixed(1)}`).join(" ");
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  }
+
+  // ---------- exibição ----------
+  function render() {
+    const bt = (k, n) => `<button type="button" data-pl="${k}" aria-pressed="${k === modo}">${n}</button>`;
+    $("abas").innerHTML = `<div class="grupo"><span class="rot">Rank por playlist</span><div class="abas" role="group" aria-label="Rank por playlist">${MODOS.map(([k, n]) => bt(k, n)).join("")}</div></div>
+      <div class="grupo"><span class="rot">Estatísticas lifetime (toda a conta)</span><div class="abas" role="group" aria-label="Estatísticas lifetime">${LIFE.map(([k, n]) => bt("l:" + k, n)).join("")}</div></div>`;
+    const temp = state.temporada !== null && state.temporada !== undefined ? "Temporada " + (state.temporada > 14 ? state.temporada - 14 : state.temporada) + ". " : "";
+    const quando = state.coleta ? "Última coleta: " + new Date(state.coleta).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + "." : "Nenhum dado carregado ainda.";
+    $("sub").textContent = "Rocket League. " + temp + quando;
+
+    const lista = parsePerfis($("perfisTxt").value).itens;
+    let alvos;
+    if (lista.length) {
+      alvos = lista.map((e) => {
+        const k = Object.keys(state.jogadores).find((kk) => { const r = state.jogadores[kk]; return r.plat === e.plat && (r.ids || [r.handle.toLowerCase()]).includes(e.id.toLowerCase()); });
+        return { k: k || null, e };
+      });
+    } else alvos = state.ultimaCarga.filter((k) => state.jogadores[k]).map((k) => ({ k, e: null }));
+    if (!alvos.length) {
+      $("lista").innerHTML = '<li class="vazio-lista"><strong>Nenhum perfil carregado.</strong> Clique em <em>Selecionar pasta profile</em> e escolha a pasta onde a sua rotina salva os arquivos .json (ou a pasta que contém a pasta profile). Você também pode arrastar os arquivos .json para esta página. Para limitar o ranking a certas pessoas, preencha a lista em <em>Lista de perfis e endpoints</em>.</li>';
+      return;
+    }
+    const linhas = alvos.map(({ k, e }) => {
+      const reg = k ? state.jogadores[k] : null, hist = reg ? reg.historico : [], ult = hist[hist.length - 1];
+      const v = ult ? val(ult, modo) : null;
+      return { k, e, reg, hist, v, tem: !!v, mmr: v ? v.mmr : null, bruto: ult && modo !== "geral" ? ult.p[modo] : null };
+    }).sort((a, b) => (b.mmr ?? -1) - (a.mmr ?? -1));
+
+    let pos = 0;
+    $("lista").innerHTML = linhas.map((l) => {
+      if (l.tem) pos++;
+      const nome = (l.reg && l.reg.apelido) || (l.e && l.e.apelido) || (l.reg && l.reg.handle) || l.e.id;
+      let info;
+      const lt = l.reg && l.reg.historico.length ? l.reg.historico[l.reg.historico.length - 1].l : null;
+      if (l.tem && l.v.life) {
+        const kk = l.v.k;
+        info = kk === "ratio" && lt ? `${fmtLife("goals", lt.goals)} gols em ${fmtLife("shots", lt.shots)} chutes`
+          : kk === "score" ? "pontuação da Tracker Network" : "total acumulado na conta";
+      }
+      else if (l.tem && modo === "geral") info = `média de ${l.v.n} playlist(s) | ${l.v.jogos} partidas`;
+      else if (l.tem) info = [l.v.rank ? esc(l.v.rank) + (l.v.div ? ", " + esc(l.v.div.replace("Division", "Divisão")) : "") : "", l.v.jogos != null ? l.v.jogos + " partidas" : "", l.v.pico != null ? "pico " + l.v.pico : ""].filter(Boolean).join(" | ");
+      else if (l.bruto) info = `MMR ${l.bruto.mmr}, só ${l.bruto.jogos} partida(s) na temporada`;
+      else if (!l.reg) info = "sem arquivo na pasta profile ainda";
+      else if (isLife(modo)) info = "sem dados de lifetime neste arquivo (recarregue a pasta)";
+      else info = "sem dados nesta playlist";
+      const d = l.tem ? delta(l.hist) : null;
+      const dTxt = d === null ? "" : (d > 0 ? "+" : "") + (isLife(modo) ? fmtLife(modo.slice(2), d, false) : d);
+      const av = `<span class="avatar">${esc(nome.charAt(0).toUpperCase())}${l.reg && l.reg.avatar ? `<img src="${esc(l.reg.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+      const cls = l.tem ? (pos === 1 ? " lider" : pos <= 3 ? " top" : "") : " fora";
+      return `<li class="linha${cls}">
+        <span class="pos">${l.tem ? pos : "-"}</span>
+        ${av}
+        <div class="quem">${l.reg ? `<button type="button" class="nome" data-key="${esc(l.k)}" title="Definir apelido">${esc(nome)}</button>` : `<span class="nome">${esc(nome)}</span>`}<span class="rank">${info}</span></div>
+        ${l.tem ? spark(l.hist) : '<span class="spark"></span>'}
+        <span class="delta ${d > 0 ? "up" : d < 0 ? "down" : ""}" title="Variação nos últimos 7 dias (ou desde o primeiro registro da temporada)">${dTxt}</span>
+        <span class="mmr${l.tem ? "" : " vazio"}">${l.tem ? (l.v.life ? fmtLife(l.v.k, l.mmr) : l.mmr) : "fora"}</span>
+      </li>`;
+    }).join("");
+  }
+
+  // ---------- eventos ----------
+  $("abas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; modo = b.dataset.pl; LS.set("rl2_modo", modo); render(); });
+  $("lista").addEventListener("click", (e) => {
+    const b = e.target.closest(".nome"); if (!b) return;
+    const reg = state.jogadores[b.dataset.key];
+    const v = prompt("Apelido para " + reg.handle + " (deixe vazio para voltar ao nome original):", reg.apelido || "");
+    if (v === null) return;
+    if (v.trim()) reg.apelido = v.trim(); else delete reg.apelido;
+    salvar(); render();
+  });
+  $("min").addEventListener("change", () => {
+    const n = parseInt($("min").value, 10);
+    minJogos = Number.isFinite(n) && n >= 0 ? n : 1; $("min").value = minJogos;
+    LS.set("rl2_min", String(minJogos)); render();
+  });
+
+  $("perfisTxt").addEventListener("change", () => aplicarPerfis($("perfisTxt").value));
+  $("abrirPerfis").addEventListener("click", () => $("inPerfis").click());
+  $("inPerfis").addEventListener("change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) aplicarPerfis(await texto(f)); });
+  $("baixarPerfis").addEventListener("click", () => baixar("perfis.txt", $("perfisTxt").value.replace(/\s*$/, "\n")));
+  $("baixarEndpoints").addEventListener("click", () => { if (!parsePerfis($("perfisTxt").value).itens.length) return status("A lista de perfis está vazia.", true); baixar("endpoints.txt", endpointsTxt()); });
+  $("salvarPasta").addEventListener("click", salvarNaPasta);
+
+  $("pasta").addEventListener("click", async () => {
+    if (window.showDirectoryPicker) {
+      try {
+        const h = await window.showDirectoryPicker({ id: "rl-profile", mode: "read" });
+        dirHandle = h; try { await idb.set("dir", h); } catch {}
+        mostrarRecarregar();
+        await processar(await arquivosDoDiretorio(h));
+      } catch (e) { if (e && e.name !== "AbortError") status("Não consegui abrir a pasta (" + e.message + "). Use o botão Escolher arquivos .json e selecione todos os arquivos da pasta profile.", true); }
+    } else $("inPasta").click();
+  });
+  $("recarregar").addEventListener("click", async () => {
+    if (!dirHandle) return;
+    try {
+      if ((await dirHandle.queryPermission({ mode: "read" })) !== "granted" && (await dirHandle.requestPermission({ mode: "read" })) !== "granted") return status("Permissão para ler a pasta negada.", true);
+      await processar(await arquivosDoDiretorio(dirHandle));
+    } catch (e) { status("Não consegui ler a pasta: " + e.message, true); }
+  });
+  function mostrarRecarregar() { if (dirHandle) { $("salvarPasta").hidden = false; $("recarregar").hidden = false; $("recarregar").textContent = "Recarregar pasta (" + dirHandle.name + ")"; } }
+  $("inPasta").addEventListener("change", async (e) => { const f = [...e.target.files]; e.target.value = ""; await processar(f); });
+  $("arquivos").addEventListener("click", () => $("inArquivos").click());
+  $("inArquivos").addEventListener("change", async (e) => { const f = [...e.target.files]; e.target.value = ""; await processar(f); });
+
+  window.addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("arrastando"); });
+  window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("arrastando"); });
+  window.addEventListener("drop", async (e) => { e.preventDefault(); document.body.classList.remove("arrastando"); if (e.dataTransfer && e.dataTransfer.files.length) await processar(e.dataTransfer.files); });
+
+  $("exportar").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+    a.download = "rl-historico.json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("abrirImp").addEventListener("click", () => $("inImp").click());
+  $("inImp").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      const obj = JSON.parse(await texto(f));
+      if (!obj || typeof obj.jogadores !== "object") throw new Error();
+      state = Object.assign({ ultimaCarga: [], coleta: null, temporada: null }, obj); salvar(); render(); status("Histórico importado.");
+    } catch { status("Arquivo de histórico inválido.", true); }
+  });
+  $("limpar").addEventListener("click", () => {
+    if (!confirm("Apagar todo o histórico salvo neste navegador? Os arquivos da pasta profile não são afetados.")) return;
+    state = { jogadores: {}, ultimaCarga: [], coleta: null, temporada: null }; salvar(); render(); status("Histórico apagado. Recarregue a pasta para começar de novo.");
+  });
+
+  // ---------- início ----------
+  async function iniciar() {
+    try { const obj = JSON.parse(LS.get("rl2_dados", "null")); if (obj && obj.jogadores) state = Object.assign(state, obj); } catch {}
+    $("min").value = minJogos;
+    $("perfisTxt").value = LS.get("rl2_perfis", "");
+    atualizarPainelPerfis();
+    render();
+    try {
+      const h = await idb.get("dir");
+      if (h) {
+        dirHandle = h; mostrarRecarregar();
+        if ((await h.queryPermission({ mode: "read" })) === "granted") await processar(await arquivosDoDiretorio(h));
+        else status("Clique em Recarregar pasta para ler os arquivos atualizados.");
+      }
+    } catch {}
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>

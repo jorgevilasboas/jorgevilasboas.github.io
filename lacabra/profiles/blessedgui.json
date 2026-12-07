@@ -1,0 +1,1905 @@
+{
+  "data": {
+    "platformInfo": {
+      "platformSlug": "epic",
+      "platformUserId": "ebd86497-0e46-4d0a-a759-57a95f895978",
+      "platformUserHandle": "Blessed Gui ツ",
+      "platformUserIdentifier": "Blessed Gui ツ",
+      "avatarUrl": null,
+      "additionalParameters": null
+    },
+    "userInfo": {
+      "userId": null,
+      "isPremium": false,
+      "isVerified": false,
+      "isInfluencer": false,
+      "isPartner": false,
+      "countryCode": null,
+      "plaqueInfo": null,
+      "customAvatarUrl": null,
+      "customHeroUrl": null,
+      "customAvatarFrame": null,
+      "customAvatarFrameInfo": null,
+      "premiumDuration": null,
+      "socialAccounts": [],
+      "badges": null,
+      "pageviews": 13,
+      "xpTier": null,
+      "isSuspicious": null
+    },
+    "metadata": {
+      "lastUpdated": {
+        "value": "2026-12-04T12:57:21.8544529+00:00",
+        "displayValue": "2026-12-04T12:57:21.8544529+00:00"
+      },
+      "playerId": 53813197,
+      "currentSeason": 38
+    },
+    "segments": [
+      {
+        "type": "overview",
+        "attributes": {
+
+        },
+        "metadata": {
+          "name": "Lifetime"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "wins": {
+            "percentile": 43,
+            "displayName": "Wins",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 1373,
+            "displayValue": "1,373",
+            "displayType": "Number"
+          },
+          "goals": {
+            "percentile": 42,
+            "displayName": "Goals",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 3770,
+            "displayValue": "3,770",
+            "displayType": "Number"
+          },
+          "mVPs": {
+            "percentile": 58,
+            "displayName": "MVPs",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 803,
+            "displayValue": "803",
+            "displayType": "Number"
+          },
+          "saves": {
+            "percentile": 43,
+            "displayName": "Saves",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 2566,
+            "displayValue": "2,566",
+            "displayType": "Number"
+          },
+          "assists": {
+            "percentile": 42,
+            "displayName": "Assists",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 1116,
+            "displayValue": "1,116",
+            "displayType": "Number"
+          },
+          "shots": {
+            "percentile": 43,
+            "displayName": "Shots",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 7595,
+            "displayValue": "7,595",
+            "displayType": "Number"
+          },
+          "goalShotRatio": {
+            "displayName": "Goal Shot Ratio",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 49.6379196840026,
+            "displayValue": "49.6",
+            "displayType": "NumberPrecision1"
+          },
+          "seasonRewardLevel": {
+            "displayName": "Season Reward Level",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+              "rankName": "Champion"
+            },
+            "value": 6,
+            "displayValue": "6",
+            "displayType": "Number"
+          },
+          "seasonRewardWins": {
+            "displayName": "Season Reward Wins",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "score": {
+            "displayName": "TRN Score",
+            "displayCategory": "General",
+            "category": "general",
+            "description": "Tracker Network Score is a custom formula made to determine skill by considering several factors such as ranked play and goals, mvps, etc.",
+            "metadata": {
+
+            },
+            "value": 485203.175019305,
+            "displayValue": "485,203.2",
+            "displayType": "NumberPrecision1"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 10,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Duel 1v1"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-12.png",
+              "name": "Platinum III"
+            },
+            "value": 12,
+            "displayValue": "12",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 40,
+              "deltaUp": 16,
+              "name": "Division III"
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 16,
+            "displayValue": "16",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 2,
+            "displayValue": "-2",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 87,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-12.png",
+              "tierName": "Platinum III"
+            },
+            "value": 780,
+            "displayValue": "780",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "percentile": 80,
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-12.png",
+              "tierName": "Platinum III"
+            },
+            "value": 780,
+            "displayValue": "780",
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 12,
+            "displayValue": "12",
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 1,
+            "displayValue": "1",
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 11,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Doubles 2v2"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+              "name": "Champion I"
+            },
+            "value": 16,
+            "displayValue": "16",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 28,
+              "deltaUp": 6,
+              "name": "Division III"
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 197,
+            "displayValue": "197",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 2,
+            "displayValue": "-2",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 83,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+              "tierName": "Champion I"
+            },
+            "value": 1156,
+            "displayValue": "1,156",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "percentile": 79,
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+              "tierName": "Champion I"
+            },
+            "value": 1156,
+            "displayValue": "1,156",
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 16,
+            "displayValue": "16",
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 13,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Standard 3v3"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-14.png",
+              "name": "Diamond II"
+            },
+            "value": 14,
+            "displayValue": "14",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 15,
+              "deltaUp": 9,
+              "name": "Division III"
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 173,
+            "displayValue": "173",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 2,
+            "displayValue": "-2",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 82,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-14.png",
+              "tierName": "Diamond II"
+            },
+            "value": 963,
+            "displayValue": "963",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "percentile": 79,
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-14.png",
+              "tierName": "Diamond II"
+            },
+            "value": 995,
+            "displayValue": "995",
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 14,
+            "displayValue": "14",
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 3,
+            "displayValue": "3",
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 27,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Hoops"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-9.png",
+              "name": "Gold III"
+            },
+            "value": 9,
+            "displayValue": "9",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 16,
+              "deltaUp": 1,
+              "name": "Division IV"
+            },
+            "value": 3,
+            "displayValue": "3",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "win"
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 65,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-9.png",
+              "tierName": "Gold III"
+            },
+            "value": 633,
+            "displayValue": "633",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 28,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Rumble"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "estimated": true,
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-9.png",
+              "name": "Gold III"
+            },
+            "value": 9,
+            "displayValue": "9",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "estimated": true,
+              "name": "Division II"
+            },
+            "value": 1,
+            "displayValue": "1",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "win"
+            },
+            "value": 1,
+            "displayValue": "1",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 38,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-9.png",
+              "tierName": "Gold III"
+            },
+            "value": 597,
+            "displayValue": "597",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 34,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Tournament Matches"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-15.png",
+              "name": "Diamond III"
+            },
+            "value": 15,
+            "displayValue": "15",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 5,
+              "deltaUp": 3,
+              "name": "Division IV"
+            },
+            "value": 3,
+            "displayValue": "3",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 23,
+            "displayValue": "23",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 1,
+            "displayValue": "-1",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 74,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-15.png",
+              "tierName": "Diamond III"
+            },
+            "value": 1057,
+            "displayValue": "1,057",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "percentile": 72,
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-15.png",
+              "tierName": "Diamond III"
+            },
+            "value": 1057,
+            "displayValue": "1,057",
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 15,
+            "displayValue": "15",
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": 1,
+            "displayValue": "1",
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 61,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked 4v4 Quads"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-11.png",
+              "name": "Platinum II"
+            },
+            "value": 11,
+            "displayValue": "11",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "deltaDown": 3,
+              "name": "Division III"
+            },
+            "value": 2,
+            "displayValue": "2",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 1,
+            "displayValue": "-1",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 66,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-11.png",
+              "tierName": "Platinum II"
+            },
+            "value": 703,
+            "displayValue": "703",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 63,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Heatseeker"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "estimated": true,
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-5.png",
+              "name": "Silver II"
+            },
+            "value": 5,
+            "displayValue": "5",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "estimated": true,
+              "name": "Division IV"
+            },
+            "value": 3,
+            "displayValue": "3",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "loss"
+            },
+            "value": 1,
+            "displayValue": "-1",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 26,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-5.png",
+              "tierName": "Silver II"
+            },
+            "value": 405,
+            "displayValue": "405",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "playlistId": 0,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Casual"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "tier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-0.png",
+              "name": "Unranked"
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "division": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+              "name": "Division I"
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "matchesPlayed": {
+            "displayName": "Matches",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "winStreak": {
+            "displayName": "WinStreak",
+            "displayCategory": "Performance",
+            "category": "performance",
+            "metadata": {
+              "type": "win"
+            },
+            "value": 0,
+            "displayValue": "0",
+            "displayType": "Number"
+          },
+          "rating": {
+            "percentile": 88,
+            "displayName": "Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-0.png",
+              "tierName": "Unranked"
+            },
+            "value": 1358,
+            "displayValue": "1,358",
+            "displayType": "Number"
+          },
+          "ratingRank": {
+            "displayName": "Rating Rank",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakRating": {
+            "displayName": "Peak Rating",
+            "displayCategory": "Skill",
+            "category": "skill",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakTier": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          },
+          "peakDivision": {
+            "displayName": "Matches",
+            "displayCategory": "General",
+            "category": "general",
+            "metadata": {
+
+            },
+            "value": null,
+            "displayValue": null,
+            "displayType": "Number"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 11,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Doubles 2v2"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+              "name": "Champion I",
+              "division": "Division III",
+              "divisionShort": "D3",
+              "season": "Season 24 (38)"
+            },
+            "value": 1156,
+            "displayValue": "1,156",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 13,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Standard 3v3"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-14.png",
+              "name": "Diamond II",
+              "division": "Division IV",
+              "divisionShort": "D4",
+              "season": "Season 24 (38)"
+            },
+            "value": 995,
+            "displayValue": "995",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 34,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Tournament Matches"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-15.png",
+              "name": "Diamond III",
+              "division": "Division IV",
+              "divisionShort": "D4",
+              "season": "Season 24 (38)"
+            },
+            "value": 1057,
+            "displayValue": "1,057",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 10,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Ranked Duel 1v1"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-12.png",
+              "name": "Platinum III",
+              "division": "Division III",
+              "divisionShort": "D3",
+              "season": "Season 24 (38)"
+            },
+            "value": 780,
+            "displayValue": "780",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 61,
+          "season": 37
+        },
+        "metadata": {
+          "name": "Ranked 4v4 Quads"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-11.png",
+              "name": "Platinum II",
+              "division": "Division III",
+              "divisionShort": "D3",
+              "season": "Season 23 (37)"
+            },
+            "value": 703,
+            "displayValue": "703",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 63,
+          "season": 38
+        },
+        "metadata": {
+          "name": "Heatseeker"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-0.png",
+              "name": "Unranked",
+              "division": "Division I",
+              "divisionShort": "D1",
+              "season": "Season 24 (38)"
+            },
+            "value": 405,
+            "displayValue": "405",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 0,
+          "season": 36
+        },
+        "metadata": {
+          "name": "Casual"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-0.png",
+              "name": "Unranked",
+              "division": "Division I",
+              "divisionShort": "D1",
+              "season": "Season 22 (36)"
+            },
+            "value": 1373,
+            "displayValue": "1,373",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 27,
+          "season": 35
+        },
+        "metadata": {
+          "name": "Hoops"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-10.png",
+              "name": "Platinum I",
+              "division": "Division II",
+              "divisionShort": "D2",
+              "season": "Season 21 (35)"
+            },
+            "value": 639,
+            "displayValue": "639",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "peak-rating",
+        "attributes": {
+          "playlistId": 28,
+          "season": 35
+        },
+        "metadata": {
+          "name": "Rumble"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "peakRating": {
+            "metadata": {
+              "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-0.png",
+              "name": "Unranked",
+              "division": "Division I",
+              "divisionShort": "D1",
+              "season": "Season 21 (35)"
+            },
+            "value": 600,
+            "displayValue": "600",
+            "displayType": "String"
+          }
+        }
+      },
+      {
+        "type": "playlistAverage",
+        "attributes": {
+          "playlist": 11,
+          "playerId": 53813197
+        },
+        "metadata": {
+          "playlistName": "Ranked Doubles 2v2",
+          "iconUrl": "https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-16.png",
+          "tier": "Champion I",
+          "division": "Division I"
+        },
+        "expiryDate": "0001-01-01T00:00:00+00:00",
+        "stats": {
+          "matches": {
+            "displayName": "Matches",
+            "metadata": {
+
+            },
+            "value": 15,
+            "displayValue": "15",
+            "displayType": "Number"
+          },
+          "rating": {
+            "displayName": "Rating",
+            "metadata": {
+
+            },
+            "value": 1156,
+            "displayValue": "1,156",
+            "displayType": "Number"
+          },
+          "avgGoalsPerGame": {
+            "displayName": "Goals / Game",
+            "metadata": {
+
+            },
+            "value": 1.86666666666667,
+            "displayValue": "1.87",
+            "displayType": "NumberPrecision2"
+          },
+          "avgShotsPerGame": {
+            "displayName": "Shots / Game",
+            "metadata": {
+
+            },
+            "value": 3.4,
+            "displayValue": "3.40",
+            "displayType": "NumberPrecision2"
+          },
+          "avgSavesPerGame": {
+            "displayName": "Saves / Game",
+            "metadata": {
+
+            },
+            "value": 1,
+            "displayValue": "1.00",
+            "displayType": "NumberPrecision2"
+          },
+          "avgAssistsPerGame": {
+            "displayName": "Assists / Game",
+            "metadata": {
+
+            },
+            "value": 0.533333333333333,
+            "displayValue": "0.53",
+            "displayType": "NumberPrecision2"
+          },
+          "avgMVPsPerGame": {
+            "displayName": "MVPs / Game",
+            "metadata": {
+
+            },
+            "value": 0.533333333333333,
+            "displayValue": "0.53",
+            "displayType": "NumberPrecision2"
+          },
+          "goalsShotsRatio": {
+            "displayName": "Shot Accuracy",
+            "metadata": {
+
+            },
+            "value": 54.9019607843137,
+            "displayValue": "54.9%",
+            "displayType": "NumberPercentage"
+          },
+          "goalsSavesRatio": {
+            "displayName": "Goals / Save",
+            "metadata": {
+
+            },
+            "value": 1.86666666666667,
+            "displayValue": "1.87",
+            "displayType": "NumberPrecision2"
+          },
+          "assistsGoalsRatio": {
+            "displayName": "Assists / Goal",
+            "metadata": {
+
+            },
+            "value": 0.285714285714286,
+            "displayValue": "0.29",
+            "displayType": "NumberPrecision2"
+          }
+        }
+      }
+    ],
+    "availableSegments": [
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 1
+        },
+        "metadata": {
+          "name": "1"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 2
+        },
+        "metadata": {
+          "name": "2"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 3
+        },
+        "metadata": {
+          "name": "3"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 4
+        },
+        "metadata": {
+          "name": "4"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 5
+        },
+        "metadata": {
+          "name": "5"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 6
+        },
+        "metadata": {
+          "name": "6"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 7
+        },
+        "metadata": {
+          "name": "7"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 8
+        },
+        "metadata": {
+          "name": "8"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 9
+        },
+        "metadata": {
+          "name": "9"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 10
+        },
+        "metadata": {
+          "name": "10"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 11
+        },
+        "metadata": {
+          "name": "11"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 12
+        },
+        "metadata": {
+          "name": "12"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 13
+        },
+        "metadata": {
+          "name": "13"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 14
+        },
+        "metadata": {
+          "name": "14"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 15
+        },
+        "metadata": {
+          "name": "Season 1 (15)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 16
+        },
+        "metadata": {
+          "name": "Season 2 (16)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 17
+        },
+        "metadata": {
+          "name": "Season 3 (17)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 18
+        },
+        "metadata": {
+          "name": "Season 4 (18)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 19
+        },
+        "metadata": {
+          "name": "Season 5 (19)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 20
+        },
+        "metadata": {
+          "name": "Season 6 (20)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 21
+        },
+        "metadata": {
+          "name": "Season 7 (21)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 22
+        },
+        "metadata": {
+          "name": "Season 8 (22)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 23
+        },
+        "metadata": {
+          "name": "Season 9 (23)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 24
+        },
+        "metadata": {
+          "name": "Season 10 (24)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 25
+        },
+        "metadata": {
+          "name": "Season 11 (25)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 26
+        },
+        "metadata": {
+          "name": "Season 12 (26)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 27
+        },
+        "metadata": {
+          "name": "Season 13 (27)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 28
+        },
+        "metadata": {
+          "name": "Season 14 (28)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 29
+        },
+        "metadata": {
+          "name": "Season 15 (29)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 30
+        },
+        "metadata": {
+          "name": "Season 16 (30)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 31
+        },
+        "metadata": {
+          "name": "Season 17 (31)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 32
+        },
+        "metadata": {
+          "name": "Season 18 (32)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 33
+        },
+        "metadata": {
+          "name": "Season 19 (33)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 34
+        },
+        "metadata": {
+          "name": "Season 20 (34)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 35
+        },
+        "metadata": {
+          "name": "Season 21 (35)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 36
+        },
+        "metadata": {
+          "name": "Season 22 (36)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 37
+        },
+        "metadata": {
+          "name": "Season 23 (37)"
+        }
+      },
+      {
+        "type": "playlist",
+        "attributes": {
+          "season": 38
+        },
+        "metadata": {
+          "name": "Season 24 (38)"
+        }
+      }
+    ],
+    "expiryDate": "2026-12-04T13:03:22.0565677+00:00"
+  }
+}
