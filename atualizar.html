@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Cabra FC | Atualizar dados</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f4f0e5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;color:#f5d98e}
+section{margin-top:16px;padding:16px;border:1px solid #293852;border-radius:12px;background:#111b2d}
+h2{margin:0 0 8px;font-size:1.05rem;color:#e6b94f}
+a{color:#f5d98e}
+button,.btn{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border:1px solid #e6b94f;border-radius:8px;background:#17243a;color:#fff5d8;font:600 .95rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:80px;padding:8px;border:1px solid #34445e;border-radius:8px;background:#0b1220;color:#f4f0e5}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #22304a}
+li span{color:#aab5c8;text-align:right}
+li span.ok{color:#8dd6a7}
+#msg{min-height:1.5em;color:#8dd6a7}
+#msg.erro{color:#ff8c86}
+p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Atualizar dados</h1>
+<p><a href="lacabrafc.html">← Voltar ao ranking</a></p>
+<p id="msg" role="status" aria-live="polite"></p>
+
+<section>
+  <h2>1. Buscar todos os perfis</h2>
+  <p><button type="button" id="abrir" disabled>Abrir aba do Tracker</button>
+     <button type="button" id="copiar" disabled>Copiar comando</button></p>
+  <p>Na aba que abrir, espere o texto dos dados aparecer. Abra o <b>Console</b> (Mac: <b>⌘ + Option + J</b>; Windows: <b>F12</b>), cole o comando e dê <b>Enter</b>.</p>
+  <p>Para não usar o console: arraste <a class="btn" id="favorito" href="#">Coletar La Cabra</a> para a barra de favoritos e clique nele na aba do Tracker.</p>
+</section>
+
+<section>
+  <h2>2. Reserva: enviar manualmente</h2>
+  <p>Cole aqui o conteúdo de uma aba de perfil (Mac: ⌘A e ⌘C; Windows: Ctrl+A e Ctrl+C) ou escolha o <code>coleta.json</code> baixado.</p>
+  <textarea id="colar" placeholder="Cole o JSON aqui"></textarea>
+  <input type="file" id="arquivos" accept=".json,application/json" multiple>
+</section>
+
+<section>
+  <h2>Jogadores</h2>
+  <ul id="lista"></ul>
+</section>
+
+<section>
+  <h2>3. Publicar</h2>
+  <p><button type="button" id="baixar" disabled>Baixar dados.json</button>
+     <a class="btn" href="https://github.com/jorgevilasboas/jorgevilasboas.github.io/upload/master" target="_blank" rel="noopener">Enviar ao GitHub</a></p>
+  <p>Arraste o arquivo baixado para a página do GitHub e confirme em <b>Commit changes</b>. O nome precisa ser exatamente <code>dados.json</code>.</p>
+</section>
+</main>
+
+<script>
+const API = "https://api.tracker.gg";
+const BASE = API + "/api/v2/rocket-league/standard/profile/";
+const $ = (id) => document.getElementById(id);
+const norm = (plat, nome) => `${plat}:${String(nome).normalize("NFC").toLowerCase()}`;
+const quando = (e) => Date.parse(e?.data?.metadata?.lastUpdated?.value) || 0;
+const dataFmt = (ms) => ms ? new Date(ms).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "sem dados";
+let perfis = [], atuais = new Map(), comando = "";
+const novos = new Map();
+
+function msg(texto, erro) { $("msg").textContent = texto; $("msg").className = erro ? "erro" : ""; }
+
+function lerPerfis(txt) {
+  const itens = [];
+  for (const linha of txt.split(/\r?\n/)) {
+    if (!linha.trim() || linha.trim().startsWith("#")) continue;
+    const [ref, apelido = ""] = linha.split("|");
+    const m = /\/rocket-league\/profile\/([^/?#\s]+)\/([^/?#\s]+)/i.exec(ref);
+    if (!m) continue;
+    const plat = m[1].toLowerCase(), id = decodeURIComponent(m[2]);
+    itens.push({ chave: norm(plat, id), apelido: apelido.trim() || id, url: BASE + plat + "/" + encodeURIComponent(id) });
+  }
+  return itens;
+}
+
+// Esta função roda DENTRO da aba do api.tracker.gg (é copiada como texto).
+async function coletor(urls, destino) {
+  if (location.origin !== "https://api.tracker.gg") { alert("Rode este comando na aba do api.tracker.gg."); return; }
+  const itens = [], falhas = [];
+  for (const url of urls) {
+    const nome = decodeURIComponent(url.split("/").pop());
+    try {
+      const r = await fetch(url, { credentials: "include" });
+      if (r.status === 403 || r.status === 429) { falhas.push(nome + ": bloqueado (HTTP " + r.status + ")"); break; }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = (await r.json()).data;
+      itens.push({ data: { platformInfo: d.platformInfo, metadata: d.metadata, segments: d.segments.filter((s) => s.type === "playlist" || s.type === "overview") } });
+      console.log("ok: " + nome);
+    } catch (e) { falhas.push(nome + ": " + e.message); }
+    await new Promise((ok) => setTimeout(ok, 1500));
+  }
+  const pacote = { tipo: "lacabra-coleta", itens, falhas };
+  const recebido = await new Promise((ok) => {
+    if (!window.opener) return ok(false);
+    addEventListener("message", (e) => { if (e.origin === destino && e.data === "lacabra-ok") ok(true); });
+    window.opener.postMessage(pacote, destino);
+    setTimeout(() => ok(false), 2000);
+  });
+  if (!recebido && itens.length) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(pacote)], { type: "application/json" }));
+    a.download = "coleta.json";
+    a.click();
+  }
+  alert(itens.length + " de " + urls.length + " perfis coletados." +
+    (recebido ? " Volte para a aba de atualização." : itens.length ? " Envie o arquivo coleta.json na página de atualização." : "") +
+    (falhas.length ? "\n\n" + falhas.join("\n") : ""));
+}
+
+function mostrar() {
+  $("lista").replaceChildren(...perfis.map((p) => {
+    const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+    a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = p.apelido;
+    const novo = novos.get(p.chave);
+    s.textContent = novo ? "✓ novo: " + dataFmt(quando(novo)) : "atual: " + dataFmt(quando(atuais.get(p.chave)));
+    if (novo) s.className = "ok";
+    li.append(a, s);
+    return li;
+  }));
+  $("baixar").disabled = !novos.size;
+}
+
+// Aceita a resposta de um perfil ({data}) ou um pacote do coletor ({itens}).
+function receber(json) {
+  let lidos = 0, aplicados = 0;
+  for (const item of json?.itens || [json]) {
+    const d = item?.data, info = d?.platformInfo;
+    if (!info || !Array.isArray(d.segments)) continue;
+    const chaves = [info.platformUserHandle, info.platformUserIdentifier].map((n) => norm(info.platformSlug, n));
+    const p = perfis.find((x) => chaves.includes(x.chave));
+    if (!p) continue;
+    lidos++;
+    const entrada = { apelido: p.apelido, perfil: p.chave, data: { platformInfo: info, metadata: d.metadata, segments: d.segments.filter((s) => s.type === "playlist" || s.type === "overview") } };
+    if (quando(entrada) > quando(novos.get(p.chave) || atuais.get(p.chave))) { novos.set(p.chave, entrada); aplicados++; }
+  }
+  mostrar();
+  const falhas = json?.falhas?.length ? " Falharam: " + json.falhas.join("; ") + "." : "";
+  if (!lidos) msg("Nenhum perfil da lista foi reconhecido." + falhas, true);
+  else msg(`${lidos} perfil(is) lido(s), ${aplicados} com dados mais novos.` + falhas, !!falhas);
+}
+
+function receberTexto(texto, origem) {
+  try { receber(JSON.parse(texto.replace(/^﻿/, ""))); }
+  catch { msg(origem + ": não é um JSON válido. Copie a página inteira.", true); }
+}
+
+addEventListener("message", (e) => {
+  if (e.origin !== API || e.data?.tipo !== "lacabra-coleta") return;
+  e.source.postMessage("lacabra-ok", e.origin);
+  receber(e.data);
+});
+$("abrir").addEventListener("click", () => window.open(perfis[0].url, "lacabra-tracker"));
+$("copiar").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(comando); msg("Comando copiado."); }
+  catch { msg("Não foi possível copiar. Use o favorito.", true); }
+});
+$("favorito").addEventListener("click", (e) => { e.preventDefault(); msg("Arraste este botão para a barra de favoritos."); });
+$("colar").addEventListener("input", (e) => {
+  const texto = e.target.value.trim();
+  if (!texto) return;
+  e.target.value = "";
+  receberTexto(texto, "Texto colado");
+});
+$("arquivos").addEventListener("change", async (e) => {
+  for (const f of e.target.files) receberTexto(await f.text(), f.name);
+  e.target.value = "";
+});
+$("baixar").addEventListener("click", () => {
+  const lista = perfis.map((p) => novos.get(p.chave) || atuais.get(p.chave)).filter(Boolean);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ geradoEm: new Date().toISOString(), perfis: lista })], { type: "application/json" }));
+  a.download = "dados.json";
+  a.click();
+});
+
+(async () => {
+  try {
+    const ler = async (nome) => {
+      const r = await fetch(nome + "?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(nome + ": HTTP " + r.status);
+      return r.text();
+    };
+    perfis = lerPerfis(await ler("perfis.txt"));
+    atuais = new Map(JSON.parse(await ler("dados.json")).perfis.map((e) => [e.perfil, e]));
+    if (!perfis.length) throw new Error("perfis.txt sem perfis");
+    comando = `(${coletor})(${JSON.stringify(perfis.map((p) => p.url))},${JSON.stringify(location.origin)});`;
+    $("favorito").href = "javascript:" + encodeURIComponent("void " + comando);
+    $("abrir").disabled = $("copiar").disabled = false;
+    mostrar();
+  } catch (e) {
+    msg("Não foi possível iniciar (" + e.message + "). Abra pelo endereço publicado, não direto do arquivo.", true);
+  }
+})();
+</script>
+</body>
+</html>

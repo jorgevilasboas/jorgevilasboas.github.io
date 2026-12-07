@@ -89,7 +89,7 @@ async function coletarUm(ctx, p) {
 
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function publicar(arquivo) {
+export function publicar(arquivo) {
   const cwd = path.dirname(arquivo), nome = path.basename(arquivo);
   const sh = (c) => execSync(c, { cwd, stdio: "inherit" });
   sh(`git add "${nome}"`);
