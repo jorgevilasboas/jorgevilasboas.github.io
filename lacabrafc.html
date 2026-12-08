@@ -30,6 +30,13 @@ ol{display:grid;gap:9px;list-style:none;margin:0;padding:0}
 .position{color:#8290a7;text-align:center;font:700 2rem/1 var(--display)}.first .position{color:#f0c96e;font-size:2.65rem}
 .avatar{width:46px;height:46px;overflow:hidden;border:1px solid #65728a;border-radius:50%;background:#263956;color:#f6d98f;display:grid;place-items:center;font:700 1.2rem var(--display)}
 .avatar img{width:100%;height:100%;object-fit:cover}
+.player.link{position:relative;transition:transform .15s,box-shadow .15s}
+.player.link:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #6b7d9c,0 8px 22px #0005}
+.player.first.link:hover{box-shadow:0 0 0 1px #c9a04a,0 8px 22px #0005}
+.player-name a{color:inherit;text-decoration:none}
+.player-name a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.player-name a:focus-visible{outline:none}
+.player-name a:focus-visible::after{outline:2px solid var(--gold);outline-offset:2px}
 .player-name{font-weight:700;color:#f8f3e8}.detail{display:block;color:var(--muted);font-size:.83rem}
 .value{min-width:76px;text-align:right;color:var(--gold2);font:700 2.15rem/1 var(--display);font-variant-numeric:tabular-nums}.first .value{font-size:2.8rem;color:#ffda82}
 .empty{padding:28px;border:1px dashed #465673;border-radius:12px;background:var(--panel);color:var(--muted)}.empty strong{color:#f3d68f}
@@ -58,7 +65,7 @@ footer{margin-top:24px;padding-top:14px;border-top:1px solid #263650;color:#7f8c
 </section>
 <p id="status" role="status" aria-live="polite"></p>
 <ol id="ranking" aria-label="Ranking dos jogadores"></ol>
-<footer>Dados fornecidos pela Tracker Network · La Cabra FC</footer>
+<footer>Dados fornecidos pela Tracker Network · La Cabra FC · Clique em um jogador para abrir o perfil dele</footer>
 </main>
 
 <script>
@@ -92,6 +99,19 @@ let modo = "2v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* Links dos perfis (do perfis.txt). Chave = plataforma:nick em minúsculas. Quem não estiver aqui usa o link montado pelos dados. */
+const LINKS_PERFIL = {
+ "epic:jorgevilasboas": "https://rocketleague.tracker.network/rocket-league/profile/epic/jorgevilasboas/overview",
+ "epic:akashi 么": "https://rocketleague.tracker.network/rocket-league/profile/epic/Akashi%20%E4%B9%88/overview",
+ "epic:blessed gui ツ": "https://rocketleague.tracker.network/rocket-league/profile/epic/Blessed%20Gui%20%E3%83%84/overview",
+ "epic:wsmello.": "https://rocketleague.tracker.network/rocket-league/profile/epic/Wsmello./overview",
+ "epic:t0xic burn": "https://rocketleague.tracker.network/rocket-league/profile/epic/T0xic%20BuRn/overview",
+ "epic:silvanoㇱ": "https://rocketleague.tracker.network/rocket-league/profile/epic/Silvano%E3%87%B1/overview",
+ "epic:kiragrtt": "https://rocketleague.tracker.network/rocket-league/profile/epic/kiragrtt/overview",
+ "epic:ghost_near ツ": "https://rocketleague.tracker.network/rocket-league/profile/epic/ghost_Near%20%E3%83%84/overview",
+ "epic:ray591": "https://rocketleague.tracker.network/rocket-league/profile/epic/ray591/overview",
+ "epic:birgui": "https://rocketleague.tracker.network/rocket-league/profile/epic/Birgui/overview"
+};
 function extrair(obj){
   const d = obj && (obj.data || obj);
   if(!d || !d.platformInfo || !Array.isArray(d.segments)) return null;
@@ -112,7 +132,9 @@ function extrair(obj){
   const s=ov?.stats || {};
   const num=k=>typeof s[k]?.value==="number"?s[k].value:null;
   const life={wins:num("wins"),goals:num("goals"),saves:num("saves"),shots:num("shots"),mvps:num("mVPs"),assists:num("assists"),ratio:num("goalShotRatio")};
-  return {name:obj.apelido || handle,avatar:info.avatarUrl || "",playlists,life,atualizado:d.metadata?.lastUpdated?.value || null};
+  const ident=info.platformUserIdentifier || info.platformUserHandle;
+  const url=LINKS_PERFIL[chaveDe(obj)] || (ident?`https://rocketleague.tracker.network/rocket-league/profile/${encodeURIComponent(info.platformSlug || "epic")}/${encodeURIComponent(ident)}/overview`:"");
+  return {name:obj.apelido || handle,url,avatar:info.avatarUrl || "",playlists,life,atualizado:d.metadata?.lastUpdated?.value || null};
 }
 /* ===== Atualização por fetch + últimos dados salvos no navegador ===== */
 /* Arquivo gerado pela rotina de coleta (coletar.mjs) e publicado junto desta página no GitHub Pages. */
@@ -207,7 +229,8 @@ function render(){
     const info=v?(v.info || (v.life?"Estatística acumulada da conta":"")):"Sem dados nesta modalidade";
     const value=v?(v.life?fmtLife(v.k,v.mmr):fmt(v.mmr)):"—";
     const avatar=j.avatar?`<img src="${esc(j.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:esc(j.name.charAt(0).toUpperCase());
-    return `<li class="player${cls}"><span class="position">${v?pos:"–"}</span><span class="avatar">${avatar}</span><div><span class="player-name">${esc(j.name)}</span><span class="detail">${esc(info)}</span></div><span class="value">${value}</span></li>`;
+    const nome=j.url?`<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" title="Abrir perfil de ${esc(j.name)} no Tracker">${esc(j.name)}</a>`:esc(j.name);
+    return `<li class="player${cls}${j.url?" link":""}"><span class="position">${v?pos:"–"}</span><span class="avatar">${avatar}</span><div><span class="player-name">${nome}</span><span class="detail">${esc(info)}</span></div><span class="value">${value}</span></li>`;
   }).join("");
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(!b)return;modo=b.dataset.mode;lsSet(LS_MODO,modo);render()});
